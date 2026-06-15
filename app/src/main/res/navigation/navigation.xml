@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+             xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/startowy">
+
+    <fragment
+        android:id="@+id/sklep"
+        android:name="com.example.projektna6.Sklep"
+        android:label="fragment_sklep"
+        tools:layout="@layout/fragment_sklep" >
+        <action
+            android:id="@+id/action_sklep_to_startowy"
+            app:destination="@id/startowy" />
+    </fragment>
+    <fragment
+        android:id="@+id/magazyn"
+        android:name="com.example.projektna6.Magazyn"
+        android:label="fragment_magazyn"
+        tools:layout="@layout/fragment_magazyn" >
+        <action
+            android:id="@+id/action_magazyn_to_sklep"
+            app:destination="@id/sklep" />
+        <action
+            android:id="@+id/action_magazyn_to_startowy"
+            app:destination="@id/startowy" />
+    </fragment>
+    <fragment
+        android:id="@+id/startowy"
+        android:name="com.example.projektna6.Startowy"
+        android:label="fragment_startowy"
+        tools:layout="@layout/fragment_startowy" >
+        <action
+            android:id="@+id/action_startowy_to_magazyn"
+            app:destination="@id/magazyn" />
+        <action
+            android:id="@+id/action_startowy_to_sklep"
+            app:destination="@id/sklep" />
+    </fragment>
+</navigation>
