@@ -61,7 +61,50 @@ class Magazyn : Fragment() {
         binding.doPoczatkuM.setOnClickListener {
             findNavController().navigate(R.id.action_magazyn_to_startowy)
         }
+        binding.dodajProdukt.setOnClickListener {
+
+            val nazwaInput = EditText(requireContext()).apply {
+                hint = "Nazwa produktu"
+            }
+
+            val iloscInput = EditText(requireContext()).apply {
+                hint = "Ilość"
+                inputType = InputType.TYPE_CLASS_NUMBER
+            }
+
+            val layout = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(nazwaInput)
+                addView(iloscInput)
+            }
+
+            AlertDialog.Builder(requireContext())
+                .setTitle("Dodaj produkt")
+                .setView(layout)
+                .setPositiveButton("Dodaj") { _, _ ->
+
+                    val nazwa = nazwaInput.text.toString()
+
+                    val ilosc = iloscInput.text.toString().toIntOrNull() ?: 0
+
+                    if (nazwa.isNotBlank()) {
+
+                        MagazynProduktow.produkty.add(
+                            Produkt(
+                                nazwa,
+                                ilosc.coerceAtLeast(0)
+                            )
+                        )
+
+                        wyswietlProdukty()
+                    }
+                }
+                .setNegativeButton("Anuluj", null)
+                .show()
+        }
     }
+
+
 
     private fun wyswietlProdukty() {
 
