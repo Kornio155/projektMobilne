@@ -39,7 +39,7 @@ class Sklep : Fragment() {
     ): View? {
 
         binding = FragmentSklepBinding.inflate(inflater, container, false)
-        return inflater.inflate(R.layout.fragment_sklep, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
